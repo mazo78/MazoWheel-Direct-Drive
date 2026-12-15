@@ -1,0 +1,133 @@
+# MazoWheel Direct Drive
+
+**Direct Drive Force Feedback (FFB) firmware and Windows control software** for supported ODrive-based controllers.
+
+MazoWheel Direct Drive is currently in **beta**. This repository provides product documentation and release information. It does not contain the firmware or GUI source code.
+
+## Supported hardware
+
+| Controller | Current status | Notes |
+|---|---|---|
+| ODESC V4.2 (ODrive v3.6-based) | Beta-tested successfully | One external tester completed testing on an ODESC setup and reported that MazoWheel worked successfully. |
+| MKS XDrive Mini / MKS ODrive Mini | Beta-tested successfully | One external tester completed testing on an MKS ODrive Mini setup and reported that MazoWheel worked successfully. |
+
+Board revisions and hardware layouts can differ. Confirm the exact board model and revision before wiring or flashing.
+
+## Current release
+
+- **Firmware:** 1.8.2
+- **Windows Control GUI:** 1.8.3
+- **Release channel:** Beta
+
+Download the `.bin` firmware and Windows `.exe` GUI from the project's **GitHub Releases** page. Use the files supplied for your exact board and release. Do not use firmware intended for a different controller.
+
+## Features
+
+The current Direct Drive beta includes:
+
+- USB HID connection to the Windows control program. A virtual COM port driver is not required for the HID connection.
+- Automatic board detection.
+- Steering calibration.
+- Invert steering option.
+- Game presets.
+- License activation for Force Feedback operation.
+
+Feature availability can depend on the connected controller, firmware build and hardware configuration. Refer to the release notes for changes and known limitations.
+
+## Game compatibility
+
+The following games have been tested, with Force Feedback working properly in the tested setups: American Truck Simulator (ATS), Euro Truck Simulator 2 (ETS2), DiRT Rally 2.0, Assetto Corsa, Forza Horizon 6, Forza Horizon 5 and BeamNG.drive. See [Game compatibility and FFB testing](docs/GAMES.md) for details.
+
+## Editions
+
+MazoWheel is developed in multiple editions:
+
+- **MazoWheel Lite:** For supported DIY wheel hardware and controller configurations.
+- **MazoWheel Direct Drive:** For supported ODESC and MKS ODrive-based Direct Drive controllers.
+- **MazoWheel Pro:** A separate edition under development. Its features and hardware support may differ from the Lite and Direct Drive editions.
+
+Do not assume that firmware files are interchangeable between editions or controller families.
+
+## Beta testers wanted
+
+We are looking for testers who own:
+
+- ODESC V4.2, or
+- MKS XDrive Mini / MKS ODrive Mini.
+
+A typical test setup includes:
+
+- A compatible Direct Drive motor. Hoverboard motors can be used with a supported configuration.
+- An ABZ incremental encoder compatible with the firmware and controller.
+- A suitable 24 V power supply for the tested setup.
+- A suitable brake resistor installed according to the controller manufacturer's requirements. A brake resistor is strongly recommended where the controller can regenerate energy into the DC bus.
+- A Windows PC.
+
+### What beta testers receive
+
+- MazoWheel firmware (`.bin`).
+- MazoWheel Control GUI for Windows (`.exe`).
+- A free beta tester license.
+- Setup assistance and beta updates.
+
+### What we ask testers to provide
+
+1. Exact controller model and hardware revision.
+2. Motor model and relevant motor details.
+3. Encoder model, resolution and wiring information.
+4. Power-supply details and brake-resistor specifications.
+5. Game and test conditions.
+6. Clear bug reports, screenshots, logs and test results where possible.
+
+To volunteer, reply to the relevant community thread or contact the developer directly.
+
+## Quick start
+
+1. Identify the exact controller model and hardware revision.
+2. Read [Safety](docs/SAFETY.md), [Boards](docs/BOARDS.md), [Hardware](docs/HARDWARE.md) and [Installation](docs/INSTALLATION.md).
+3. Check that the motor, encoder, power supply and brake-resistor arrangement are suitable for the controller.
+4. Download the matching firmware `.bin` and GUI `.exe` from the same beta release.
+5. Follow the board-specific flashing procedure. Do not guess a flash address or use instructions for another board.
+6. Install and launch the Windows GUI.
+7. Connect using USB HID, complete the required calibration and configuration, and activate the tester license.
+8. Begin with conservative settings and test carefully before normal use.
+
+## Documentation
+
+- [Installation](docs/INSTALLATION.md)
+- [Hardware and wiring](docs/HARDWARE.md)
+- [Configuration and calibration](docs/CONFIGURATION.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Safety](docs/SAFETY.md)
+- [Board support and status](docs/BOARDS.md)
+- [Game compatibility and FFB testing](docs/GAMES.md)
+- [Changelog](CHANGELOG.md)
+
+## Important limitations
+
+- This is beta software. Features, compatibility and setup steps may change.
+- A controller being detected by the GUI does not by itself prove that motor control or FFB is working correctly.
+- ODESC V4.2 and MKS ODrive Mini have each been successfully tested by one external beta tester. Results are based on those individual setups; compatibility across every hardware revision and motor/encoder combination is not guaranteed.
+- Exact connector pinouts, flash addresses, motor-phase order, encoder voltage limits and brake-resistor ratings must be taken from the documentation for the exact hardware revision. Do not infer these values from another board.
+- Some games may only recognize selected wheel brands or device profiles. This is a game compatibility limitation and does not necessarily indicate a firmware fault.
+
+## License and distribution
+
+MazoWheel is **proprietary software and is not open source**. This repository publishes documentation and release information only. Firmware and GUI source code are not provided here.
+
+The beta software is provided free of charge to approved testers for personal testing and evaluation under the developer's permission. Do not redistribute, sell, modify, reverse engineer or repackage the software without prior written permission.
+
+See [LICENSE](LICENSE) for the project-specific terms.
+
+## Support and bug reports
+
+Before reporting a problem, include:
+
+- Controller model and revision.
+- Firmware and GUI versions.
+- Motor and encoder details.
+- Power-supply and brake-resistor details.
+- The steps that reproduce the issue.
+- Screenshots, logs or a short video when available.
+
+Use the issue templates in the GitHub Issues page, or contact the developer through the project's designated support channel.
