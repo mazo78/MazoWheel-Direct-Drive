@@ -19,7 +19,43 @@ Board revisions and hardware layouts can differ. Confirm the exact board model a
 - **Windows Control GUI:** 1.8.3
 - **Release channel:** Beta
 
-Download the `.bin` firmware and Windows `.exe` GUI from the project's **GitHub Releases** page. Use the files supplied for your exact board and release. Do not use firmware intended for a different controller.
+Download the firmware and Windows `.exe` GUI from the project's **[GitHub Releases](https://github.com/mazo78/MazoWheel-Direct-Drive/releases)** page. Use the files supplied for your exact board and release. Do not use firmware intended for a different controller.
+
+## MazoWheel Control GUI screenshots
+
+The following screenshots show the main interface and configuration pages of the MazoWheel Direct Drive Windows GUI (version 1.8.3).
+
+### Main dashboard
+
+![MazoWheel main dashboard](docs/images/main-dashboard.png)
+
+### Force Feedback settings
+
+![MazoWheel Force Feedback settings](docs/images/ffb-settings.png)
+
+### Game effects
+
+![MazoWheel game effects](docs/images/game-effects.png)
+
+### Shifter settings
+
+![MazoWheel shifter settings](docs/images/shifter-settings.png)
+
+### Buttons and switches
+
+![MazoWheel buttons and switches](docs/images/buttons-switches.png)
+
+### Device and pedal configuration
+
+![MazoWheel device settings](docs/images/devices.png)
+
+### ODESC board configuration
+
+![MazoWheel ODESC settings](docs/images/odesc-settings.png)
+
+### System and save settings
+
+![MazoWheel system settings](docs/images/system-settings.png)
 
 ## Features
 
@@ -65,7 +101,7 @@ A typical test setup includes:
 
 ### What beta testers receive
 
-- MazoWheel firmware (`.bin`).
+- MazoWheel firmware.
 - MazoWheel Control GUI for Windows (`.exe`).
 - A free beta tester license.
 - Setup assistance and beta updates.
@@ -86,7 +122,7 @@ To volunteer, reply to the relevant community thread or contact the developer di
 1. Identify the exact controller model and hardware revision.
 2. Read [Safety](docs/SAFETY.md), [Boards](docs/BOARDS.md), [Hardware](docs/HARDWARE.md) and [Installation](docs/INSTALLATION.md).
 3. Check that the motor, encoder, power supply and brake-resistor arrangement are suitable for the controller.
-4. Download the matching firmware `.bin` and GUI `.exe` from the same beta release.
+4. Download the matching firmware and GUI from the same beta release.
 5. Follow the board-specific flashing procedure. Do not guess a flash address or use instructions for another board.
 6. Install and launch the Windows GUI.
 7. Connect using USB HID, complete the required calibration and configuration, and activate the tester license.
