@@ -75,15 +75,20 @@ Read [Safety](docs/SAFETY.md) and [Hardware and wiring](docs/HARDWARE.md) before
 
 ## Current release
 
-- **Firmware:** 1.8.2
-- **Windows Control GUI:** 1.8.3
-- **Release channel:** Beta
+- **Firmware:** 1.8.8
+- **Windows Control GUI:** 1.9.2
+- **Release channel:** Beta (pre-release)
 
-Approved beta testers receive the firmware and the Windows `.exe` GUI from the developer. Public downloads, when available, are listed on the project's **[GitHub Releases](https://github.com/mazo78/MazoWheel-Direct-Drive/releases)** page. Use the files supplied for your exact board and release. Do not use firmware intended for a different controller.
+**[Download MazoWheel Direct Drive v1.8.8](https://github.com/mazo78/MazoWheel-Direct-Drive/releases/tag/V1.8.8)**
+
+- `MazowheelODESC.exe`: Windows Control GUI 1.9.2
+- `MazoWheel_ODESC_v1.8.8_F405.hex`: firmware 1.8.8
+
+Force Feedback needs a license. It is free for approved beta testers: see [License activation](docs/INSTALLATION.md#7-activate-the-beta-tester-license). Do not use firmware intended for a different controller.
 
 ## MazoWheel Control GUI screenshots
 
-The following screenshots show the main interface and configuration pages of the MazoWheel Direct Drive Windows GUI (version 1.8.3).
+The following screenshots show the main interface and configuration pages of the MazoWheel Direct Drive Windows GUI. They were taken with version 1.8.3, so some pages look different in version 1.9.2.
 
 ### Main dashboard
 
@@ -123,7 +128,11 @@ The current Direct Drive beta includes:
 
 - USB HID connection to the Windows control program. A virtual COM port driver is not required for the HID connection.
 - Automatic board detection.
-- Steering calibration.
+- Motor and steering calibration.
+- Adjustable rotation angle with end stop.
+- FFB tuning options and a hands-off oscillation guard.
+- Emergency stop button.
+- Settings backup and restore.
 - Invert steering option.
 - Game presets.
 - License activation for Force Feedback operation.
@@ -132,7 +141,7 @@ Feature availability can depend on the connected controller, firmware build and 
 
 ## Game compatibility
 
-The following games have been tested, with Force Feedback working properly in the tested setups: American Truck Simulator (ATS), Euro Truck Simulator 2 (ETS2), DiRT Rally 2.0, Assetto Corsa, Forza Horizon 6, Forza Horizon 5 and BeamNG.drive. See [Game compatibility and FFB testing](docs/GAMES.md) for details.
+The following games have been tested, with Force Feedback working properly in the tested setups (with earlier beta versions): American Truck Simulator (ATS), Euro Truck Simulator 2 (ETS2), DiRT Rally 2.0, Assetto Corsa, Forza Horizon 6, Forza Horizon 5 and BeamNG.drive. See [Game compatibility and FFB testing](docs/GAMES.md) for details.
 
 ## Editions
 
@@ -182,7 +191,7 @@ To volunteer, [open an issue](https://github.com/mazo78/MazoWheel-Direct-Drive/i
 1. Identify the exact controller model and hardware revision.
 2. Read [Safety](docs/SAFETY.md), [Boards](docs/BOARDS.md), [Hardware](docs/HARDWARE.md) and [Installation](docs/INSTALLATION.md).
 3. Check that the motor, encoder, power supply and brake-resistor arrangement are suitable for the controller.
-4. Get the matching firmware and GUI from the same beta release.
+4. Download the firmware and the GUI from the same [release](https://github.com/mazo78/MazoWheel-Direct-Drive/releases/tag/V1.8.8).
 5. Follow the board-specific flashing procedure. Do not guess a flash address or use instructions for another board.
 6. Install and launch the Windows GUI.
 7. Connect using USB HID, activate the tester license, then enter the motor and encoder settings and run the motor calibration.

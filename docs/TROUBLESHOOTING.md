@@ -19,12 +19,12 @@ If detection still fails, send the developer the board model/revision, Windows v
 
 - Confirm the exact board revision.
 - Confirm that the correct firmware file was selected.
-- Use the flashing utility and address specified for that board and release.
+- Use STM32CubeProgrammer in **USB** mode with the supplied `.hex` file. See [Installation](INSTALLATION.md).
 - Check the USB cable and port.
 - Do not interrupt a write in progress.
-- Do not guess a flash address or use a file for another board.
+- Do not use a file for another board.
 
-If the package does not state the required address or procedure, ask the developer before trying again.
+If flashing still fails, ask the developer before trying again.
 
 ## License activation fails
 

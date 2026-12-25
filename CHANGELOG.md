@@ -8,12 +8,32 @@ No change to the firmware or the GUI.
 - Corrected the board status: MKS XDrive Mini and MKS ODrive-S are not tested yet.
 - Added the motor calibration steps, the encoder CPR definition used by the GUI and the license activation steps.
 - Added a bug report template.
+- Updated the pages to firmware 1.8.8 and GUI 1.9.2, which are supplied as `.hex` and `.exe`.
+
+## Firmware 1.8.8 / Control GUI 1.9.2 - Direct Drive Beta (current)
+
+Download: [v1.8.8](https://github.com/mazo78/MazoWheel-Direct-Drive/releases/tag/V1.8.8)
+
+### Firmware 1.8.8
+
+- Fixed: the wheel could swing right and left around the center, with noise, when no game was running.
+- Fixed: the end stop was too weak against strong game forces.
+- Fixed: the motor now switches off when USB is unplugged or the PC goes to sleep.
+- Fixed: force direction in some games.
+- New: hands-off oscillation guard.
+- New: FFB tuning options (speed filter, smooth effects, speed limiter and more).
+
+### Windows Control GUI 1.9.2
+
+- New: "Tuning" box on the FFB page.
+- New: safe start if the window opens empty (hold Ctrl or Shift while starting the program).
+- Fixed: "Restart now" did not apply the new UI size.
 
 ## Firmware 1.8.2 / Control GUI 1.8.3 - Direct Drive Beta
 
 ### Firmware 1.8.2
 
-- Current beta firmware release for the MazoWheel Direct Drive testing program.
+- Beta firmware release for the MazoWheel Direct Drive testing program.
 - Target hardware includes ODESC V4.2 and MKS ODrive Mini, subject to the board-specific support status in [Boards](docs/BOARDS.md).
 
 ### Windows Control GUI 1.8.3

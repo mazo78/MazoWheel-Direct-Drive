@@ -1,6 +1,6 @@
 # Configuration and calibration
 
-This guide describes the configuration workflow and encoder-count concepts relevant to MazoWheel Direct Drive beta firmware 1.8.2 and GUI 1.8.3.
+This guide describes the configuration workflow and encoder-count concepts relevant to MazoWheel Direct Drive beta firmware 1.8.8 and GUI 1.9.2.
 
 The exact labels and available options may vary by controller and release. Use the values appropriate to your actual hardware. Do not copy another tester's settings without checking the hardware.
 
