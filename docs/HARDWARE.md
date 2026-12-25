@@ -8,9 +8,65 @@ This document describes the hardware categories used by the MazoWheel Direct Dri
 - MKS ODrive Mini.
 - MKS XDrive Mini and MKS ODrive-S: not tested yet.
 
-Wiring diagrams: see [Wiring diagrams](../README.md#wiring-diagrams).
-
 MKS product names and PCB revisions can be confusing. Check the actual board markings and PCB revision before using a wiring diagram.
+
+## Wiring diagrams
+
+Each diagram shows one controller with a hub motor, an ABZ encoder, a brake resistor, the power supply and the USB connection. Use only the diagram that matches the name printed on your board.
+
+### ODESC V4.2
+
+![MazoWheel wiring diagram for ODESC V4.2](images/MazoWheel_wiring_ODESC_V4.2.png)
+
+| Connect | To the board |
+|---|---|
+| Hub motor, 3 phase wires | Motor terminals, left to right: **A, C, B** |
+| Power supply + | DC **+** |
+| Power supply − | DC **−** |
+| Brake resistor, 2 wires | **AUX +** and **AUX −** (either way round) |
+| Encoder GND, A, B, 5V | Encoder connector, left to right: **GND, A, B, Z, 5V** (leave Z empty) |
+| PC | USB Type-C |
+
+### MKS XDrive Mini
+
+> **Not tested yet:** no beta tester has confirmed MazoWheel on this board. The diagram is for reference only.
+
+![MazoWheel wiring diagram for MKS XDrive Mini](images/MazoWheel_wiring_MKS_XDRIVE_MINI.png)
+
+| Connect | To the board |
+|---|---|
+| Hub motor, 3 phase wires | Motor terminals, left to right: **A, B, C** |
+| Power supply + | DC **+** |
+| Power supply − | DC **−** |
+| Brake resistor, 2 wires | **AUX +** and **AUX −** (either way round) |
+| Encoder GND, A, B, 5V | Encoder connector, left to right: **GND, A, B, Z, 5V** (leave Z empty) |
+| PC | USB Type-C |
+
+### MKS ODrive-S
+
+> **Not tested yet:** no beta tester has confirmed MazoWheel on this board. The diagram is for reference only.
+
+![MazoWheel wiring diagram for MKS ODrive-S](images/MazoWheel_wiring_MKS_ODRIVE-S.png)
+
+| Connect | To the board |
+|---|---|
+| Hub motor, 3 phase wires | Motor terminals, left to right: **C, B, A** |
+| Power supply + | DC **+** |
+| Power supply − | DC **−** |
+| Brake resistor, 2 wires | **AUX +** and **AUX −** (either way round) |
+| Encoder GND, A, B, 5V | Encoder connector, left to right: **GND, Z, B, A, 5V** (leave Z empty) |
+| PC | USB |
+
+### Wiring notes
+
+- **Power:** the diagrams show a 24 V supply. Check the voltage range of your exact board, and check + and − before switching on.
+- **Motor:** connect the three phase wires to A, B and C. The calibration finds the direction. The motor's Hall sensor plug is not used.
+- **Encoder:** connect A, B, 5V and GND. Confirm in the datasheet that your encoder accepts 5 V.
+- **Encoder Z:** the Z wire is not connected in these diagrams. Turn off **Use the encoder Z wire (index pulse)** on the ODESC page of the program.
+- **Brake resistor:** connect it to the AUX terminals. The diagrams show 2 Ω 50 W as an example. Follow the board manufacturer's rating.
+- Never connect or disconnect motor wires while the board is powered.
+
+Read [Safety](SAFETY.md) and the sections below before applying power.
 
 ## Main hardware
 
@@ -47,7 +103,7 @@ Common signal names are:
 | VCC | Encoder supply input |
 | GND | Signal and power ground |
 
-**Important:** This table identifies signal functions only. It does not define connector pin order or safe encoder supply voltage. Check the encoder datasheet and exact controller pinout before connecting anything. Never assume the encoder accepts 5 V.
+**Important:** This table identifies signal functions only. It does not define the connector pin order (see the wiring diagram of your board above) or the safe encoder supply voltage. Check the encoder datasheet and exact controller pinout before connecting anything. Never assume the encoder accepts 5 V.
 
 Keep encoder signal wiring away from motor phase and high-current power wiring. Use secure connectors, sound grounding and suitable cable routing to reduce electrical noise.
 
