@@ -1,6 +1,6 @@
 # Hardware and wiring
 
-This document describes the hardware categories used by the MazoWheel Direct Drive beta. It is not a substitute for the wiring diagram and pinout for the exact controller revision.
+This document describes the hardware categories used by the MazoWheel Direct Drive beta. Use the wiring diagram for your exact board, and compare it with the labels printed on the board.
 
 ## Supported controller families
 
@@ -84,7 +84,7 @@ A typical test setup contains:
 
 A three-phase motor connects to the controller's three motor outputs. The physical phase order and connector labels can vary between controller designs and revisions.
 
-- Use the motor output labels and wiring diagram for your exact board.
+- Use the motor output labels and the wiring diagram above for your exact board.
 - Never assume that phase order on one controller is identical to another.
 - Do not connect or disconnect motor phase wires while the controller is powered.
 - If the motor direction is wrong, use the supported configuration method or the developer's board-specific instructions. Do not randomly swap wires while powered.

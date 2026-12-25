@@ -22,6 +22,7 @@ This confirms a successful test on that tester's setup. It does not guarantee id
 
 - **Status:** Not tested yet.
 - **Test result:** No beta tester has reported a result on these boards. Testers are welcome.
+- **Wiring diagrams:** available for reference in [Hardware and wiring](HARDWARE.md#wiring-diagrams).
 
 ## Test coverage
 

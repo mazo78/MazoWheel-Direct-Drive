@@ -1,11 +1,20 @@
 # Changelog
 
+## Documentation update - 25 December 2026
+
+No change to the firmware or the GUI.
+
+- Added wiring diagrams and connection tables for ODESC V4.2, MKS XDrive Mini and MKS ODrive-S.
+- Corrected the board status: MKS XDrive Mini and MKS ODrive-S are not tested yet.
+- Added the motor calibration steps, the encoder CPR definition used by the GUI and the license activation steps.
+- Added a bug report template.
+
 ## Firmware 1.8.2 / Control GUI 1.8.3 - Direct Drive Beta
 
 ### Firmware 1.8.2
 
 - Current beta firmware release for the MazoWheel Direct Drive testing program.
-- Target hardware includes ODESC V4.2 and MKS XDrive Mini / MKS ODrive Mini, subject to the board-specific support status in [Boards](docs/BOARDS.md).
+- Target hardware includes ODESC V4.2 and MKS ODrive Mini, subject to the board-specific support status in [Boards](docs/BOARDS.md).
 
 ### Windows Control GUI 1.8.3
 

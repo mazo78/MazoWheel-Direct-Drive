@@ -63,9 +63,9 @@ Do not use Invert Steering to hide an encoder wiring or signal-integrity fault.
 ## Steering position is incorrect or jumps
 
 - Verify the encoder model and its PPR/CPR definition.
-- Verify whether the firmware uses x1, x2 or x4 quadrature decoding.
 - Verify the pulley or gear ratio.
-- Check whether the GUI CPR field expects counts per encoder revolution or per steering-shaft revolution.
+- Check the **Encoder CPR** in the GUI: it is counts per motor turn = 4 × lines (MT6701 in ABZ mode: 4096).
+- If the Z wire is not connected, turn off **Use the encoder Z wire (index pulse)**.
 - Inspect encoder connectors and signal wiring.
 - Route encoder wires away from motor phase and high-current wiring.
 - Check encoder supply voltage and grounding against the encoder datasheet.
@@ -76,7 +76,8 @@ For a pulley-mounted encoder, use the calculation and one-revolution check in [C
 
 - Stop testing and make the system safe.
 - Check controller status and fault messages.
-- Verify motor wiring against the exact controller diagram.
+- Verify motor wiring against the [wiring diagram](HARDWARE.md#wiring-diagrams) of your board.
+- Run **Calibrate motor** again after changing the motor, encoder, CPR or pole pairs. See [Configuration](CONFIGURATION.md).
 - Verify the DC supply voltage and current capability.
 - Check motor and controller compatibility.
 - Check that the brake resistor, if required, is correctly installed and rated.

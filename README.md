@@ -79,7 +79,7 @@ Read [Safety](docs/SAFETY.md) and [Hardware and wiring](docs/HARDWARE.md) before
 - **Windows Control GUI:** 1.8.3
 - **Release channel:** Beta
 
-Download the firmware and Windows `.exe` GUI from the project's **[GitHub Releases](https://github.com/mazo78/MazoWheel-Direct-Drive/releases)** page. Use the files supplied for your exact board and release. Do not use firmware intended for a different controller.
+Approved beta testers receive the firmware and the Windows `.exe` GUI from the developer. Public downloads, when available, are listed on the project's **[GitHub Releases](https://github.com/mazo78/MazoWheel-Direct-Drive/releases)** page. Use the files supplied for your exact board and release. Do not use firmware intended for a different controller.
 
 ## MazoWheel Control GUI screenshots
 
@@ -175,17 +175,17 @@ A typical test setup includes:
 5. Game and test conditions.
 6. Clear bug reports, screenshots, logs and test results where possible.
 
-To volunteer, reply to the relevant community thread or contact the developer directly.
+To volunteer, [open an issue](https://github.com/mazo78/MazoWheel-Direct-Drive/issues/new/choose) with the board report template, reply to the relevant community thread, or contact the developer directly.
 
 ## Quick start
 
 1. Identify the exact controller model and hardware revision.
 2. Read [Safety](docs/SAFETY.md), [Boards](docs/BOARDS.md), [Hardware](docs/HARDWARE.md) and [Installation](docs/INSTALLATION.md).
 3. Check that the motor, encoder, power supply and brake-resistor arrangement are suitable for the controller.
-4. Download the matching firmware and GUI from the same beta release.
+4. Get the matching firmware and GUI from the same beta release.
 5. Follow the board-specific flashing procedure. Do not guess a flash address or use instructions for another board.
 6. Install and launch the Windows GUI.
-7. Connect using USB HID, complete the required calibration and configuration, and activate the tester license.
+7. Connect using USB HID, activate the tester license, then enter the motor and encoder settings and run the motor calibration.
 8. Begin with conservative settings and test carefully before normal use.
 
 ## Documentation
@@ -204,7 +204,7 @@ To volunteer, reply to the relevant community thread or contact the developer di
 - This is beta software. Features, compatibility and setup steps may change.
 - A controller being detected by the GUI does not by itself prove that motor control or FFB is working correctly.
 - ODESC V4.2 and MKS ODrive Mini have each been successfully tested by one external beta tester. MKS XDrive Mini and MKS ODrive-S have not been tested yet. Results are based on those individual setups; compatibility across every hardware revision and motor/encoder combination is not guaranteed.
-- Exact connector pinouts, flash addresses, motor-phase order, encoder voltage limits and brake-resistor ratings must be taken from the documentation for the exact hardware revision. Do not infer these values from another board.
+- The [wiring diagrams](#wiring-diagrams) apply only to the boards shown. Board revisions can differ: compare the labels printed on your board with the diagram first. Take flash addresses, voltage limits and brake-resistor ratings from the documentation for your exact revision.
 - Some games may only recognize selected wheel brands or device profiles. This is a game compatibility limitation and does not necessarily indicate a firmware fault.
 
 ## License and distribution
@@ -226,4 +226,4 @@ Before reporting a problem, include:
 - The steps that reproduce the issue.
 - Screenshots, logs or a short video when available.
 
-Use the issue templates in the GitHub Issues page, or contact the developer through the project's designated support channel.
+Use the templates on the [GitHub Issues](https://github.com/mazo78/MazoWheel-Direct-Drive/issues/new/choose) page, or contact the developer directly. Never post license data in a public issue.

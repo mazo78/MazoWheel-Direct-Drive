@@ -10,7 +10,21 @@ Connect the controller using USB HID and allow automatic board detection to fini
 
 Before changing settings, confirm that the detected board matches the physical controller. If the wrong board is shown, stop and contact the developer.
 
-## 2. Steering calibration
+## 2. Motor settings and motor calibration
+
+These settings are on the **ODESC** page of the GUI. Do this once, and again after changing the motor, the encoder, the CPR or the pole pairs.
+
+1. Enter the **Pole pairs** of the motor (number of magnets divided by 2; a typical hoverboard motor has 15).
+2. Enter the **Encoder CPR** (see section 4).
+3. Enter **your own supply voltage** and the brake-resistor value.
+4. Press **Save to the board**.
+5. Make sure the rim can move freely and keep your hands off the wheel.
+6. Switch the motor on, then press **Calibrate motor**. It takes about 12 seconds and the wheel turns a little.
+7. Start with a small **Current at 100 % force** (10 A) and raise it step by step while watching the temperature.
+
+The calibration finds the motor direction. At the first motor start after every power-up the wheel aligns itself: it moves a few degrees for about 1.5 seconds. This is normal.
+
+## 3. Steering calibration
 
 Calibration maps the encoder's measured movement to the steering range used by the software.
 
@@ -25,7 +39,9 @@ General workflow:
 
 Do not force the wheel against a mechanical stop. Do not assume that a displayed angle is correct until the encoder resolution and mechanical ratio have been checked.
 
-## 3. Encoder CPR, PPR and quadrature
+## 4. Encoder CPR, PPR and quadrature
+
+**In the MazoWheel GUI, Encoder CPR means counts per motor turn = 4 × lines.** Examples: MT6701 in ABZ mode = 4096, a 1000-line optical encoder = 4000.
 
 Encoder terminology is not always used consistently by manufacturers and software.
 
@@ -45,27 +61,27 @@ This example assumes:
 
 If the encoder manufacturer already specifies counts per revolution after quadrature decoding, do not multiply by four again. Double-check the encoder datasheet and the GUI's CPR definition to avoid applying the quadrature multiplier twice.
 
-## 4. Pulley / belt encoder check
+## 5. Pulley / belt encoder check
 
 For a pulley-mounted encoder:
 
 1. Identify the pulley tooth counts or measured diameters.
 2. Calculate the actual encoder-to-steering-shaft ratio.
 3. Calculate the expected counts using the formula above.
-4. Enter the value in the GUI field only after confirming what that field expects.
+4. The GUI field expects counts per **motor** turn. In a direct drive wheel, one motor turn is one steering-shaft turn.
 5. With motor output disabled, mark the steering shaft and rotate it by hand exactly one full revolution, if the mechanical setup allows this safely.
 6. Compare the measured count change with the expected value.
 7. If the count is not close to the expected value, recheck the ratio, encoder PPR definition, quadrature mode, wiring and GUI CPR interpretation.
 
 Do not use a hand-rotation test if the mechanism is not safe to move manually or if the controller instructions prohibit it.
 
-## 5. Z / index channel
+## 6. Z / index channel
 
 The Z channel is an index pulse. Some configurations do not use it for the steering-count method described above.
 
-If the current firmware configuration or developer instructions specify that Z/index is not used, disable Z-index handling in the applicable configuration. Do not disconnect or repurpose the Z wire based only on this general note. Follow the exact encoder and board wiring information.
+The [wiring diagrams](HARDWARE.md#wiring-diagrams) leave the Z wire unconnected. In that case turn off **Use the encoder Z wire (index pulse)** on the ODESC page of the GUI and save to the board. Leave the option on only if the Z wire is connected.
 
-## 6. Invert steering
+## 7. Invert steering
 
 The GUI includes an **Invert Steering** option.
 
@@ -79,13 +95,13 @@ Use it only when the displayed steering direction is opposite to the physical wh
 
 Invert Steering changes the interpreted steering direction. It does not correct incorrect encoder wiring, electrical noise or an incorrect pulley ratio.
 
-## 7. Game presets
+## 8. Game presets
 
 MazoWheel includes game presets. Select the appropriate preset for the game being tested, then begin with conservative FFB settings.
 
 Game behaviour can differ by title and version. A game may have its own steering range, wheel rotation, FFB strength and device-selection options. Check both the game and MazoWheel configuration when troubleshooting.
 
-## 8. Record your working configuration
+## 9. Record your working configuration
 
 For useful beta reports, record:
 

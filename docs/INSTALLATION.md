@@ -10,7 +10,7 @@ This guide covers the general installation workflow for MazoWheel Direct Drive b
 
 You will need:
 
-- A supported ODESC V4.2 or MKS XDrive Mini / MKS ODrive Mini controller.
+- A supported ODESC V4.2 or MKS ODrive Mini controller. MKS XDrive Mini and MKS ODrive-S are not tested yet: contact the developer first.
 - The matching MazoWheel firmware `.bin` file.
 - The MazoWheel Control GUI Windows `.exe` file.
 - A Windows PC.
@@ -22,7 +22,7 @@ Read [Safety](SAFETY.md), [Boards](BOARDS.md) and [Hardware](HARDWARE.md) before
 ## 2. Identify the correct firmware
 
 1. Check the controller's exact model and PCB revision.
-2. Download the firmware specifically designated for that controller and release.
+2. Use the firmware specifically designated for that controller and release. Beta testers receive it from the developer.
 3. Check the release notes and any board-specific instructions.
 4. Do not flash a file intended for another board or firmware edition.
 
@@ -53,9 +53,9 @@ If the release does not specify the required flash address or flashing utility, 
 
 ## 5. Install the Windows GUI
 
-1. Download the MazoWheel Control GUI `.exe` from the same beta release.
+1. Get the MazoWheel Control GUI `.exe` from the same beta release.
 2. Save it to a folder where you can easily find it.
-3. Run the application. If Windows displays a security warning, verify that the file came from the developer's official release before deciding whether to continue.
+3. Run the application. If Windows displays a security warning, verify that the file came directly from the developer or from this repository before deciding whether to continue.
 4. Do not download replacement executables from unofficial mirrors.
 
 The current GUI uses USB HID for its supported connection workflow. A virtual COM port driver is not required for that HID connection.
@@ -72,10 +72,12 @@ The current GUI uses USB HID for its supported connection workflow. A virtual CO
 
 MazoWheel FFB operation requires a valid license.
 
-1. Contact the developer to receive the free beta tester license.
-2. Follow the activation instructions supplied with the license.
-3. Confirm that the GUI reports successful activation.
-4. Do not publish or share license files, activation codes or personal license data.
+1. Connect the board and open the **License** box on the **Buttons** page of the GUI.
+2. Press **Copy** next to **Chip ID** and send the Chip ID privately to the developer.
+3. The developer sends back a free beta tester license for that board.
+4. Press **Activate** and paste the license, or load the license file.
+5. Confirm that the GUI reports successful activation.
+6. Do not publish or share license files, activation codes or personal license data.
 
 If activation fails, provide the GUI version, firmware version and the exact error message to the developer.
 
