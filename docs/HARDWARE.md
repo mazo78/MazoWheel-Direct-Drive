@@ -5,7 +5,10 @@ This document describes the hardware categories used by the MazoWheel Direct Dri
 ## Supported controller families
 
 - ODESC V4.2 (ODrive v3.6-based).
-- MKS XDrive Mini / MKS ODrive Mini.
+- MKS ODrive Mini.
+- MKS XDrive Mini and MKS ODrive-S: not tested yet.
+
+Wiring diagrams: see [Wiring diagrams](../README.md#wiring-diagrams).
 
 MKS product names and PCB revisions can be confusing. Check the actual board markings and PCB revision before using a wiring diagram.
 

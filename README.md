@@ -9,9 +9,69 @@ MazoWheel Direct Drive is currently in **beta**. This repository provides produc
 | Controller | Current status | Notes |
 |---|---|---|
 | ODESC V4.2 (ODrive v3.6-based) | Beta-tested successfully | One external tester completed testing on an ODESC setup and reported that MazoWheel worked successfully. |
-| MKS XDrive Mini / MKS ODrive Mini | Beta-tested successfully | One external tester completed testing on an MKS ODrive Mini setup and reported that MazoWheel worked successfully. |
+| MKS ODrive Mini | Beta-tested successfully | One external tester completed testing on an MKS ODrive Mini setup and reported that MazoWheel worked successfully. |
+| MKS XDrive Mini | Not tested yet | Beta testers wanted. |
+| MKS ODrive-S | Not tested yet | Beta testers wanted. |
 
 Board revisions and hardware layouts can differ. Confirm the exact board model and revision before wiring or flashing.
+
+## Wiring diagrams
+
+Each diagram shows one controller with a hub motor, an ABZ encoder, a brake resistor, the power supply and the USB connection. Use only the diagram that matches the name printed on your board.
+
+### ODESC V4.2
+
+![MazoWheel wiring diagram for ODESC V4.2](docs/images/MazoWheel_wiring_ODESC_V4.2.png)
+
+| Connect | To the board |
+|---|---|
+| Hub motor, 3 phase wires | Motor terminals, left to right: **A, C, B** |
+| Power supply + | DC **+** |
+| Power supply − | DC **−** |
+| Brake resistor, 2 wires | **AUX +** and **AUX −** (either way round) |
+| Encoder GND, A, B, 5V | Encoder connector, left to right: **GND, A, B, Z, 5V** (leave Z empty) |
+| PC | USB Type-C |
+
+### MKS XDrive Mini
+
+> **Not tested yet:** no beta tester has confirmed MazoWheel on this board. The diagram is for reference only.
+
+![MazoWheel wiring diagram for MKS XDrive Mini](docs/images/MazoWheel_wiring_MKS_XDRIVE_MINI.png)
+
+| Connect | To the board |
+|---|---|
+| Hub motor, 3 phase wires | Motor terminals, left to right: **A, B, C** |
+| Power supply + | DC **+** |
+| Power supply − | DC **−** |
+| Brake resistor, 2 wires | **AUX +** and **AUX −** (either way round) |
+| Encoder GND, A, B, 5V | Encoder connector, left to right: **GND, A, B, Z, 5V** (leave Z empty) |
+| PC | USB Type-C |
+
+### MKS ODrive-S
+
+> **Not tested yet:** no beta tester has confirmed MazoWheel on this board. The diagram is for reference only.
+
+![MazoWheel wiring diagram for MKS ODrive-S](docs/images/MazoWheel_wiring_MKS_ODRIVE-S.png)
+
+| Connect | To the board |
+|---|---|
+| Hub motor, 3 phase wires | Motor terminals, left to right: **C, B, A** |
+| Power supply + | DC **+** |
+| Power supply − | DC **−** |
+| Brake resistor, 2 wires | **AUX +** and **AUX −** (either way round) |
+| Encoder GND, A, B, 5V | Encoder connector, left to right: **GND, Z, B, A, 5V** (leave Z empty) |
+| PC | USB |
+
+### Wiring notes
+
+- **Power:** the diagrams show a 24 V supply. Check the voltage range of your exact board, and check + and − before switching on.
+- **Motor:** connect the three phase wires to A, B and C. The calibration finds the direction. The motor's Hall sensor plug is not used.
+- **Encoder:** connect A, B, 5V and GND. Confirm in the datasheet that your encoder accepts 5 V.
+- **Encoder Z:** the Z wire is not connected in these diagrams. Turn off **Use the encoder Z wire (index pulse)** on the ODESC page of the program.
+- **Brake resistor:** connect it to the AUX terminals. The diagrams show 2 Ω 50 W as an example. Follow the board manufacturer's rating.
+- Never connect or disconnect motor wires while the board is powered.
+
+Read [Safety](docs/SAFETY.md) and [Hardware and wiring](docs/HARDWARE.md) before applying power.
 
 ## Current release
 
@@ -89,7 +149,7 @@ Do not assume that firmware files are interchangeable between editions or contro
 We are looking for testers who own:
 
 - ODESC V4.2, or
-- MKS XDrive Mini / MKS ODrive Mini.
+- MKS ODrive Mini, MKS XDrive Mini or MKS ODrive-S.
 
 A typical test setup includes:
 
@@ -143,7 +203,7 @@ To volunteer, reply to the relevant community thread or contact the developer di
 
 - This is beta software. Features, compatibility and setup steps may change.
 - A controller being detected by the GUI does not by itself prove that motor control or FFB is working correctly.
-- ODESC V4.2 and MKS ODrive Mini have each been successfully tested by one external beta tester. Results are based on those individual setups; compatibility across every hardware revision and motor/encoder combination is not guaranteed.
+- ODESC V4.2 and MKS ODrive Mini have each been successfully tested by one external beta tester. MKS XDrive Mini and MKS ODrive-S have not been tested yet. Results are based on those individual setups; compatibility across every hardware revision and motor/encoder combination is not guaranteed.
 - Exact connector pinouts, flash addresses, motor-phase order, encoder voltage limits and brake-resistor ratings must be taken from the documentation for the exact hardware revision. Do not infer these values from another board.
 - Some games may only recognize selected wheel brands or device profiles. This is a game compatibility limitation and does not necessarily indicate a firmware fault.
 

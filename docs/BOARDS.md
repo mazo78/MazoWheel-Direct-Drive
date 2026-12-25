@@ -10,13 +10,18 @@ This page records the current MazoWheel Direct Drive beta hardware scope and the
 
 This confirms a successful test on that tester's setup. It does not guarantee identical results on every ODESC revision, motor, encoder or power configuration.
 
-## MKS XDrive Mini / MKS ODrive Mini
+## MKS ODrive Mini
 
-- **Target:** MKS XDrive Mini / MKS ODrive Mini.
+- **Target:** MKS ODrive Mini.
 - **Status:** Successfully beta-tested.
 - **Test result:** One external tester tested MazoWheel on an MKS ODrive Mini setup and reported that it worked successfully.
 
 This confirms a successful test on that tester's setup. It does not guarantee identical results on every MKS product revision, motor, encoder or power configuration.
+
+## MKS XDrive Mini and MKS ODrive-S
+
+- **Status:** Not tested yet.
+- **Test result:** No beta tester has reported a result on these boards. Testers are welcome.
 
 ## Test coverage
 
@@ -26,6 +31,8 @@ Current reported external beta testing:
 |---|---:|---|
 | ODESC V4.2 | 1 | Successful |
 | MKS ODrive Mini | 1 | Successful |
+| MKS XDrive Mini | 0 | Not tested yet |
+| MKS ODrive-S | 0 | Not tested yet |
 
 These are early beta results from individual hardware setups, not a certification of every board revision or possible hardware combination.
 

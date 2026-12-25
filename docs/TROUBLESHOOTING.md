@@ -49,7 +49,7 @@ Check the following in order:
 7. Check the game's selected wheel/device and FFB settings.
 8. Test with a known supported game preset.
 
-For MKS XDrive Mini / MKS ODrive Mini, remember that full FFB testing is still in progress. Connection or DRV communication alone does not prove complete FFB compatibility.
+MKS XDrive Mini and MKS ODrive-S have not been tested yet. Connection or DRV communication alone does not prove complete FFB compatibility.
 
 ## Steering moves in the wrong direction
 
