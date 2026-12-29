@@ -12,6 +12,7 @@ MazoWheel Direct Drive is currently in **beta**. This repository provides produc
 | MKS ODrive Mini | Beta-tested successfully | One external tester completed testing on an MKS ODrive Mini setup and reported that MazoWheel worked successfully. |
 | MKS XDrive Mini | Not tested yet | Beta testers wanted. |
 | MKS ODrive-S | Not tested yet | Beta testers wanted. |
+| ODrive v3.6 / XDrive with two motor outputs | Not tested yet | New in firmware 1.9.0. Motor and encoder on **M0**, nothing on M1. Beta testers wanted. |
 
 Board revisions and hardware layouts can differ. Confirm the exact board model and revision before wiring or flashing.
 
@@ -65,9 +66,11 @@ Each diagram shows one controller with a hub motor, an ABZ encoder, a brake resi
 ### Wiring notes
 
 - **Power:** the diagrams show a 24 V supply. Check the voltage range of your exact board, and check + and − before switching on.
+- **48 V supplies:** only for the 56 V version of the board, never for a 24 V board. Keep the supply at 48 V or below. The brake resistor must be connected to AUX and switched on in the program.
 - **Motor:** connect the three phase wires to A, B and C. The calibration finds the direction. The motor's Hall sensor plug is not used.
 - **Encoder:** connect A, B, 5V and GND. Confirm in the datasheet that your encoder accepts 5 V.
 - **Encoder Z:** the Z wire is not connected in these diagrams. Turn off **Use the encoder Z wire (index pulse)** on the ODESC page of the program.
+- **NPN (open collector) encoders:** the firmware switches on the pull-ups of the A and B inputs. The A and B signals must not be above 3.3 V. If the signal is weak or counts get lost, add 1 kΩ to 3.3 V on A and B.
 - **Brake resistor:** connect it to the AUX terminals. The diagrams show 2 Ω 50 W as an example. Follow the board manufacturer's rating.
 - Never connect or disconnect motor wires while the board is powered.
 
@@ -75,20 +78,22 @@ Read [Safety](docs/SAFETY.md) and [Hardware and wiring](docs/HARDWARE.md) before
 
 ## Current release
 
-- **Firmware:** 1.8.8
-- **Windows Control GUI:** 1.9.2
+- **Firmware:** 1.9.1
+- **Windows Control GUI:** 1.9.4
 - **Release channel:** Beta (pre-release)
 
-**[Download MazoWheel Direct Drive v1.8.8](https://github.com/mazo78/MazoWheel-Direct-Drive/releases/tag/V1.8.8)**
+**[Download MazoWheel Direct Drive v1.9.1](https://github.com/mazo78/MazoWheel-Direct-Drive/releases/tag/V1.9.1)**
 
-- `MazowheelODESC.exe`: Windows Control GUI 1.9.2
-- `MazoWheel_ODESC_v1.8.8_F405.hex`: firmware 1.8.8
+- `MazowheelODESC.exe`: Windows Control GUI 1.9.4
+- `MazoWheel_ODESC_v1.9.1_F405.hex`: firmware 1.9.1
+
+> **Before you update:** the 48 V changes, the wireless rim link, the shift register boards and the boards with two motor outputs were checked in simulation only. They have not been confirmed on real hardware yet. Start with low force.
 
 Force Feedback needs a license. It is free for approved beta testers: see [License activation](docs/INSTALLATION.md#7-activate-the-beta-tester-license). Do not use firmware intended for a different controller.
 
 ## MazoWheel Control GUI screenshots
 
-The following screenshots show the main interface and configuration pages of the MazoWheel Direct Drive Windows GUI. They were taken with version 1.8.3, so some pages look different in version 1.9.2.
+The following screenshots show the main interface and configuration pages of the MazoWheel Direct Drive Windows GUI. They were taken with version 1.8.3, so some pages look different in version 1.9.4.
 
 ### Main dashboard
 
@@ -133,6 +138,8 @@ The current Direct Drive beta includes:
 - FFB tuning options and a hands-off oscillation guard.
 - Emergency stop button.
 - Settings backup and restore.
+- Settings check before saving: warns about a wrong supply voltage, a missing brake resistor or a wrong encoder CPR.
+- Shift register button boards, up to 32 buttons (not tested on hardware yet).
 - Invert steering option.
 - Game presets.
 - License activation for Force Feedback operation.
@@ -158,13 +165,13 @@ Do not assume that firmware files are interchangeable between editions or contro
 We are looking for testers who own:
 
 - ODESC V4.2, or
-- MKS ODrive Mini, MKS XDrive Mini or MKS ODrive-S.
+- MKS ODrive Mini, MKS XDrive Mini, MKS ODrive-S or an ODrive v3.6 type board with two motor outputs.
 
 A typical test setup includes:
 
 - A compatible Direct Drive motor. Hoverboard motors can be used with a supported configuration.
 - An ABZ incremental encoder compatible with the firmware and controller.
-- A suitable 24 V power supply for the tested setup.
+- A suitable power supply: 24 V for the setups tested so far. Testers with a 56 V board and a 48 V supply are welcome.
 - A suitable brake resistor installed according to the controller manufacturer's requirements. A brake resistor is strongly recommended where the controller can regenerate energy into the DC bus.
 - A Windows PC.
 
@@ -191,7 +198,7 @@ To volunteer, [open an issue](https://github.com/mazo78/MazoWheel-Direct-Drive/i
 1. Identify the exact controller model and hardware revision.
 2. Read [Safety](docs/SAFETY.md), [Boards](docs/BOARDS.md), [Hardware](docs/HARDWARE.md) and [Installation](docs/INSTALLATION.md).
 3. Check that the motor, encoder, power supply and brake-resistor arrangement are suitable for the controller.
-4. Download the firmware and the GUI from the same [release](https://github.com/mazo78/MazoWheel-Direct-Drive/releases/tag/V1.8.8).
+4. Download the firmware and the GUI from the same [release](https://github.com/mazo78/MazoWheel-Direct-Drive/releases/tag/V1.9.1).
 5. Follow the board-specific flashing procedure. Do not guess a flash address or use instructions for another board.
 6. Install and launch the Windows GUI.
 7. Connect using USB HID, activate the tester license, then enter the motor and encoder settings and run the motor calibration.
@@ -212,7 +219,7 @@ To volunteer, [open an issue](https://github.com/mazo78/MazoWheel-Direct-Drive/i
 
 - This is beta software. Features, compatibility and setup steps may change.
 - A controller being detected by the GUI does not by itself prove that motor control or FFB is working correctly.
-- ODESC V4.2 and MKS ODrive Mini have each been successfully tested by one external beta tester. MKS XDrive Mini and MKS ODrive-S have not been tested yet. Results are based on those individual setups; compatibility across every hardware revision and motor/encoder combination is not guaranteed.
+- ODESC V4.2 and MKS ODrive Mini have each been successfully tested by one external beta tester. MKS XDrive Mini, MKS ODrive-S and boards with two motor outputs have not been tested yet. Results are based on those individual setups; compatibility across every hardware revision and motor/encoder combination is not guaranteed.
 - The [wiring diagrams](#wiring-diagrams) apply only to the boards shown. Board revisions can differ: compare the labels printed on your board with the diagram first. Take flash addresses, voltage limits and brake-resistor ratings from the documentation for your exact revision.
 - Some games may only recognize selected wheel brands or device profiles. This is a game compatibility limitation and does not necessarily indicate a firmware fault.
 

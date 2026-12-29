@@ -9,6 +9,7 @@ Read and follow the controller, motor, power-supply and brake-resistor manufactu
 - Disconnect the DC supply before changing wiring.
 - Never connect or disconnect motor phase wires while the controller is powered.
 - Verify supply polarity and voltage before applying power.
+- Never connect more than 28 V to a 24 V version board. Use 48 V only on a 56 V version board and only with the brake resistor connected.
 - Use wiring, connectors and fuses rated for the expected current.
 - Prevent exposed conductors and loose wire strands.
 - Do not touch power electronics or resistor terminals while energized.

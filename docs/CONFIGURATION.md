@@ -1,6 +1,6 @@
 # Configuration and calibration
 
-This guide describes the configuration workflow and encoder-count concepts relevant to MazoWheel Direct Drive beta firmware 1.8.8 and GUI 1.9.2.
+This guide describes the configuration workflow and encoder-count concepts relevant to MazoWheel Direct Drive beta firmware 1.9.1 and GUI 1.9.4.
 
 The exact labels and available options may vary by controller and release. Use the values appropriate to your actual hardware. Do not copy another tester's settings without checking the hardware.
 
@@ -17,7 +17,7 @@ These settings are on the **ODESC** page of the GUI. Do this once, and again aft
 1. Enter the **Pole pairs** of the motor (number of magnets divided by 2; a typical hoverboard motor has 15).
 2. Enter the **Encoder CPR** (see section 4).
 3. Enter **your own supply voltage** and the brake-resistor value.
-4. Press **Save to the board**.
+4. Press **Save to the board**. The program first checks the values and asks if the supply voltage, the brake resistor or the encoder CPR look wrong. Do not press Yes before you have checked your hardware.
 5. Make sure the rim can move freely and keep your hands off the wheel.
 6. Switch the motor on, then press **Calibrate motor**. It takes about 12 seconds and the wheel turns a little.
 7. Start with a small **Current at 100 % force** (10 A) and raise it step by step while watching the temperature.
@@ -41,7 +41,14 @@ Do not force the wheel against a mechanical stop. Do not assume that a displayed
 
 ## 4. Encoder CPR, PPR and quadrature
 
-**In the MazoWheel GUI, Encoder CPR means counts per motor turn = 4 × lines.** Examples: MT6701 in ABZ mode = 4096, a 1000-line optical encoder = 4000.
+**In the MazoWheel GUI, Encoder CPR means counts per motor turn = 4 × lines.**
+
+| Encoder, mounted 1:1 on the motor shaft | Encoder CPR |
+|---|---:|
+| 600 PPR optical | 2400 |
+| 1000 PPR optical | 4000 |
+| 2000 PPR optical | 8000 |
+| MT6701 in ABZ mode | 4096 |
 
 Encoder terminology is not always used consistently by manufacturers and software.
 

@@ -2,7 +2,7 @@
 
 The following games have been tested with MazoWheel Direct Drive. Force Feedback (FFB) was reported to be working properly in the tested setups.
 
-These tests were made with earlier beta versions. Please report your results with v1.8.8.
+These tests were made with earlier beta versions. Please report your results with v1.9.1.
 
 ## Successfully tested games
 

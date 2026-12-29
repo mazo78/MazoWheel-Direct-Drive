@@ -2,7 +2,7 @@
 
 This guide covers the general installation workflow for MazoWheel Direct Drive beta releases.
 
-**Current versions:** Firmware 1.8.8 / Windows Control GUI 1.9.2. Download both from the [v1.8.8 release](https://github.com/mazo78/MazoWheel-Direct-Drive/releases/tag/V1.8.8).
+**Current versions:** Firmware 1.9.1 / Windows Control GUI 1.9.4. Download both from the [v1.9.1 release](https://github.com/mazo78/MazoWheel-Direct-Drive/releases/tag/V1.9.1).
 
 > Important: Flashing details can vary by controller revision. Confirm the exact board and use the flashing address, interface and procedure supplied for that specific release. Do not guess these values.
 
@@ -10,8 +10,8 @@ This guide covers the general installation workflow for MazoWheel Direct Drive b
 
 You will need:
 
-- A supported ODESC V4.2 or MKS ODrive Mini controller. MKS XDrive Mini and MKS ODrive-S are not tested yet: contact the developer first.
-- The MazoWheel firmware file: `MazoWheel_ODESC_v1.8.8_F405.hex`.
+- A supported ODESC V4.2 or MKS ODrive Mini controller. MKS XDrive Mini, MKS ODrive-S and boards with two motor outputs are not tested yet: contact the developer first.
+- The MazoWheel firmware file: `MazoWheel_ODESC_v1.9.1_F405.hex`.
 - [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html), the free flashing program from ST.
 - The MazoWheel Control GUI: `MazowheelODESC.exe`.
 - A Windows PC.
@@ -33,13 +33,14 @@ The firmware is a `.hex` file. It already contains the flash address, so no addr
 
 The BOOT procedure is board-specific. A common STM32 development-board sequence is to hold the BOOT/BOOT0 control while resetting or reconnecting the board, then release it as directed by the board's documentation. This is **not a universal pin-level instruction** for every ODESC or MKS revision.
 
-For the v1.8.8 release:
+For the v1.9.1 release:
 
 1. Switch the motor power off.
 2. Connect the USB data cable to the designated USB port.
 3. Hold the **BOOT** button and switch the motor power on. Then release the button.
 4. Confirm that Windows detects the bootloader (**STM32 BOOTLOADER** or **DFU in FS Mode**).
-5. If your board has no BOOT button or the device is not detected, stop and verify the board revision, USB port, cable and boot procedure. Do not bridge unknown pins.
+5. If a shift register button board is connected to IO6 and the bootloader does not start, unplug its IO6 wire while flashing.
+6. If your board has no BOOT button or the device is not detected, stop and verify the board revision, USB port, cable and boot procedure. Do not bridge unknown pins.
 
 ## 4. Flash the firmware
 
@@ -74,7 +75,7 @@ The current GUI uses USB HID for its supported connection workflow. A virtual CO
 MazoWheel FFB operation requires a valid license.
 
 1. Connect the board and open the **License** box on the **Buttons** page of the GUI.
-2. Press **Copy** next to **Chip ID** and send the Chip ID privately to the developer. The contact details are on the [release page](https://github.com/mazo78/MazoWheel-Direct-Drive/releases/tag/V1.8.8).
+2. Press **Copy** next to **Chip ID** and send the Chip ID privately to the developer. The contact details are on the [release page](https://github.com/mazo78/MazoWheel-Direct-Drive/releases/tag/V1.9.1).
 3. The developer sends back a free beta tester license for that board.
 4. Press **Activate** and paste the license, or load the license file.
 5. Confirm that the GUI reports successful activation.

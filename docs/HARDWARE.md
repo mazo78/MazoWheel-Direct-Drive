@@ -7,6 +7,7 @@ This document describes the hardware categories used by the MazoWheel Direct Dri
 - ODESC V4.2 (ODrive v3.6-based).
 - MKS ODrive Mini.
 - MKS XDrive Mini and MKS ODrive-S: not tested yet.
+- ODrive v3.6 / XDrive with two motor outputs: not tested yet. Connect the motor and the encoder to **M0** and leave M1 empty. The firmware keeps M1 off.
 
 MKS product names and PCB revisions can be confusing. Check the actual board markings and PCB revision before using a wiring diagram.
 
@@ -60,9 +61,11 @@ Each diagram shows one controller with a hub motor, an ABZ encoder, a brake resi
 ### Wiring notes
 
 - **Power:** the diagrams show a 24 V supply. Check the voltage range of your exact board, and check + and − before switching on.
+- **48 V supplies:** only for the 56 V version of the board, never for a 24 V board. Keep the supply at 48 V or below. The brake resistor must be connected to AUX and switched on in the program.
 - **Motor:** connect the three phase wires to A, B and C. The calibration finds the direction. The motor's Hall sensor plug is not used.
 - **Encoder:** connect A, B, 5V and GND. Confirm in the datasheet that your encoder accepts 5 V.
 - **Encoder Z:** the Z wire is not connected in these diagrams. Turn off **Use the encoder Z wire (index pulse)** on the ODESC page of the program.
+- **NPN (open collector) encoders:** the firmware switches on the pull-ups of the A and B inputs. The A and B signals must not be above 3.3 V. If the signal is weak or counts get lost, add 1 kΩ to 3.3 V on A and B.
 - **Brake resistor:** connect it to the AUX terminals. The diagrams show 2 Ω 50 W as an example. Follow the board manufacturer's rating.
 - Never connect or disconnect motor wires while the board is powered.
 
@@ -118,6 +121,7 @@ See [Configuration](CONFIGURATION.md) for the count calculation and a worked exa
 The 24 V value is the supply used in the current tester description, not a universal rating for every board or motor.
 
 - Confirm the controller's allowed DC input range.
+- With a 48 V supply on a 56 V board there is little room for regenerated energy. Firmware 1.9.1 starts the brake resistor at 51 V, runs it at full power from 53 V and switches the motor off at 58 V. Without the resistor the board can be damaged.
 - Confirm the motor and supply ratings.
 - Use appropriate fusing and correctly rated wiring.
 - Install the brake resistor according to the controller manufacturer's documentation.

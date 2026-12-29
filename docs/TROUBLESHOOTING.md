@@ -64,7 +64,7 @@ Do not use Invert Steering to hide an encoder wiring or signal-integrity fault.
 
 - Verify the encoder model and its PPR/CPR definition.
 - Verify the pulley or gear ratio.
-- Check the **Encoder CPR** in the GUI: it is counts per motor turn = 4 × lines (MT6701 in ABZ mode: 4096).
+- Check the **Encoder CPR** in the GUI: it is counts per motor turn = 4 × lines (MT6701 in ABZ mode: 4096, 2000 PPR optical encoder: 8000).
 - If the Z wire is not connected, turn off **Use the encoder Z wire (index pulse)**.
 - Inspect encoder connectors and signal wiring.
 - Route encoder wires away from motor phase and high-current wiring.

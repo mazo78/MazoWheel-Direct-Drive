@@ -24,6 +24,15 @@ This confirms a successful test on that tester's setup. It does not guarantee id
 - **Test result:** No beta tester has reported a result on these boards. Testers are welcome.
 - **Wiring diagrams:** available for reference in [Hardware and wiring](HARDWARE.md#wiring-diagrams).
 
+## ODrive v3.6 / XDrive with two motor outputs
+
+- **Status:** Not tested yet. Supported since firmware 1.9.0.
+- **Use:** motor and encoder on **M0**. Leave M1 empty: the firmware keeps it off.
+
+## Supply voltage
+
+The successful tests so far used 24 V. A 48 V supply (56 V boards only) has not been confirmed by a tester yet.
+
 ## Test coverage
 
 Current reported external beta testing:
@@ -34,6 +43,7 @@ Current reported external beta testing:
 | MKS ODrive Mini | 1 | Successful |
 | MKS XDrive Mini | 0 | Not tested yet |
 | MKS ODrive-S | 0 | Not tested yet |
+| ODrive v3.6 / XDrive (two motor outputs) | 0 | Not tested yet |
 
 These are early beta results from individual hardware setups, not a certification of every board revision or possible hardware combination.
 

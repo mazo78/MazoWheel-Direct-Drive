@@ -1,5 +1,23 @@
 # Changelog
 
+## Firmware 1.9.1 / Control GUI 1.9.4 - Direct Drive Beta (current)
+
+Download: [v1.9.1](https://github.com/mazo78/MazoWheel-Direct-Drive/releases/tag/V1.9.1)
+
+The new parts were checked in simulation only. They have not been confirmed on real hardware yet: start with low force and please report your results.
+
+### Firmware 1.9.1 (includes 1.9.0)
+
+- Improved: brake resistor levels for supplies above 40 V. With a 48 V supply the resistor starts at 51 V and works at full power from 53 V (before: 57.6 V, only 0.4 V below the point where the motor switches off). Nothing changes for 12 V, 24 V and 36 V supplies.
+- New: boards with two motor outputs (ODrive v3.6 / XDrive). The wheel runs on M0, M1 stays off.
+- New: shift register button boards (3 x CD4021 or 3 x 74HC165), up to 32 buttons.
+- New: link for the MazoRim wireless rim through a small ESP32 bridge. Contact the developer if you want to test it.
+
+### Windows Control GUI 1.9.4 (includes 1.9.3)
+
+- New: settings check before saving. It warns about more than 28 V on a 24 V board, a high supply without the brake resistor, a supply above 50 V and an encoder PPR entered as CPR.
+- New: button board settings on the Buttons page.
+
 ## Documentation update - 25 December 2026
 
 No change to the firmware or the GUI.
@@ -10,7 +28,7 @@ No change to the firmware or the GUI.
 - Added a bug report template.
 - Updated the pages to firmware 1.8.8 and GUI 1.9.2, which are supplied as `.hex` and `.exe`.
 
-## Firmware 1.8.8 / Control GUI 1.9.2 - Direct Drive Beta (current)
+## Firmware 1.8.8 / Control GUI 1.9.2 - Direct Drive Beta
 
 Download: [v1.8.8](https://github.com/mazo78/MazoWheel-Direct-Drive/releases/tag/V1.8.8)
 
